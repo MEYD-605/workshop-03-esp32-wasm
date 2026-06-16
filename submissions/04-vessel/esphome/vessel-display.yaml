@@ -1,0 +1,149 @@
+esphome:
+  name: vessel-display
+  friendly_name: Vessel Fleet Display
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Vessel Display"
+    password: "vessel2026"
+
+captive_portal:
+api:
+  encryption:
+    key: !secret api_key
+ota:
+  password: !secret ota_password
+
+# SPI display (ILI9341 240x320)
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+
+display:
+  - platform: ili9xxx
+    model: ILI9341
+    cs_pin: GPIO5
+    dc_pin: GPIO16
+    reset_pin: GPIO17
+    rotation: 90
+    id: main_display
+
+touchscreen:
+  - platform: xpt2046
+    cs_pin: GPIO4
+    id: touch
+
+# Pull PM2.5 from Home Assistant or HTTP sensor
+sensor:
+  - platform: homeassistant
+    id: pm25_value
+    entity_id: sensor.dustboy_pm25
+    internal: true
+
+  - platform: homeassistant
+    id: fleet_count
+    entity_id: sensor.oracle_fleet_active
+    internal: true
+
+lvgl:
+  displays:
+    - main_display
+  touchscreens:
+    - touch
+
+  widgets:
+    - obj:
+        width: 320
+        height: 240
+        bg_color: 0x0D1117
+        pad_all: 0
+        border_width: 0
+
+        widgets:
+          # Header
+          - label:
+              text: "⛵ Vessel Fleet Display"
+              align: TOP_MID
+              y: 8
+              text_color: 0x58A6FF
+              text_font: MONTSERRAT_16
+
+          # PM2.5 gauge
+          - arc:
+              id: pm25_arc
+              align: CENTER
+              y: -20
+              size: 130
+              arc_color: 0x21262D
+              indicator:
+                arc_color: 0x3FB950
+              value: 0
+              min_value: 0
+              max_value: 300
+
+          - label:
+              id: pm25_label
+              text: "-- µg/m³"
+              align: CENTER
+              y: -20
+              text_color: 0xE6EDF3
+              text_font: MONTSERRAT_24
+
+          - label:
+              text: "PM2.5 (DustBoy)"
+              align: CENTER
+              y: 40
+              text_color: 0x8B949E
+              text_font: MONTSERRAT_12
+
+          # Fleet status bar
+          - label:
+              id: fleet_label
+              text: "Fleet: -- active"
+              align: BOTTOM_MID
+              y: -24
+              text_color: 0x3FB950
+              text_font: MONTSERRAT_14
+
+          # Timestamp
+          - label:
+              id: time_label
+              text: "--:--"
+              align: BOTTOM_RIGHT
+              x: -8
+              y: -8
+              text_color: 0x8B949E
+              text_font: MONTSERRAT_10
+
+time:
+  - platform: homeassistant
+    id: ha_time
+    on_time:
+      - seconds: 0
+        minutes: /1
+        then:
+          - lvgl.label.update:
+              id: time_label
+              text: !lambda |-
+                char buf[6];
+                auto t = id(ha_time).now();
+                snprintf(buf, sizeof(buf), "%02d:%02d", t.hour, t.minute);
+                return buf;
+          - lvgl.label.update:
+              id: pm25_label
+              text: !lambda |-
+                char buf[16];
+                snprintf(buf, sizeof(buf), "%.0f µg/m³", id(pm25_value).state);
+                return buf;
+          - lvgl.arc.update:
+              id: pm25_arc
+              value: !lambda |-
+                return min((int)id(pm25_value).state, 300);
