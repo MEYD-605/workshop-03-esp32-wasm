@@ -20,7 +20,8 @@ api:
   encryption:
     key: !secret api_key
 ota:
-  password: !secret ota_password
+  - platform: esphome
+    password: !secret ota_password
 
 # SPI display (ILI9341 240x320)
 spi:
@@ -34,12 +35,18 @@ display:
     dc_pin: GPIO16
     reset_pin: GPIO17
     rotation: 90
+    invert_colors: false
     id: main_display
 
 touchscreen:
   - platform: xpt2046
     cs_pin: GPIO4
     id: touch
+    calibration:
+      x_min: 423
+      x_max: 3636
+      y_min: 320
+      y_max: 3740
 
 # Pull PM2.5 from Home Assistant or HTTP sensor
 sensor:
@@ -81,13 +88,11 @@ lvgl:
               id: pm25_arc
               align: CENTER
               y: -20
-              size: 130
-              arc_color: 0x21262D
-              indicator:
-                arc_color: 0x3FB950
-              value: 0
+              width: 130
+              height: 130
               min_value: 0
               max_value: 300
+              value: 0
 
           - label:
               id: pm25_label
