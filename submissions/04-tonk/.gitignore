@@ -1,0 +1,6 @@
+platformio/.pio/
+esphome/.esphome/
+**/managed_components/
+**/dependencies.lock
+sdkconfig.*
+*.orig

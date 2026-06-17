@@ -1,0 +1,41 @@
+# Tonk pet — wasm-on-ESP32 via WAMR · ESPHome version
+# Decodes the SAME gifapp.wasm (Tonk celebrate embedded) on the ESP32-S3 inside
+# WebAssembly Micro Runtime — the device twin of the browser/wasmtime targets.
+#
+# Compile:  esphome compile tonk-pet.yaml
+# Flash:    esphome run tonk-pet.yaml
+#
+# Board: Guition JC3248W535 (ESP32-S3, 8MB flash, OPI PSRAM).
+esphome:
+  name: tonk-pet
+  friendly_name: Tonk Pet (WAMR)
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf            # WAMR is an esp-idf managed component (not arduino)
+    # Pin pioarduino platform 55.03.39 (ESP-IDF 5.5.4, newlib GCC toolchain).
+    # Note: the IDF 6.0 / GCC15 picolibc toolchain lacks struct stat / renameat
+    # that WAMR's esp-idf platform layer (espidf_file.c) needs to compile, and
+    # ESPHome's default pioarduino tag (6.09.00) is 404 — so pin a live newlib one.
+    version: 5.5.4
+    platform_version: 55.03.39
+
+# The wasm linear memory (512KB->2MB) lives in PSRAM; WAMR's small runtime
+# structs stay in internal RAM (set via the component's sdkconfig options).
+psram:
+  mode: octal
+  speed: 80MHz
+
+# Local external component that pulls WAMR + runs the decode (see components/).
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [wamr_pet]
+
+wamr_pet:
+
+logger:
+  level: INFO
