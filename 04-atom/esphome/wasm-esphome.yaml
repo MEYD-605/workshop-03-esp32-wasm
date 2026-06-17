@@ -1,0 +1,31 @@
+# Atom submission: ESPHome configuration for compiling WAMR on ESP32-S3 via ESP-IDF.
+esphome:
+  name: atom-wasm-esphome
+  friendly_name: Atom WASM ESPHome
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components:
+      - atom_wasm
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_ESP_MAIN_TASK_STACK_SIZE: "16384"
+      CONFIG_WAMR_ENABLE_LIBC_WASI: "n"
+      CONFIG_WAMR_ENABLE_REF_TYPES: "y"
+      CONFIG_WAMR_INTERP_CLASSIC: "y"
+    # Add WAMR from Espressif's managed component registry.
+    components:
+      - espressif/wasm-micro-runtime^2.4.0
+
+# Set up logging and USB-Serial-JTAG console
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: DEBUG
+
+atom_wasm:

@@ -1,0 +1,13 @@
+.esphome/
+esphome/.esphome/
+esphome/secrets.yaml
+**/__pycache__/
+*.pyc
+
+platformio/.pio/
+platformio/build/
+platformio/managed_components/
+platformio/dependencies.lock
+platformio/sdkconfig
+platformio/sdkconfig.atom-esp32s3
+platformio/sdkconfig.old
