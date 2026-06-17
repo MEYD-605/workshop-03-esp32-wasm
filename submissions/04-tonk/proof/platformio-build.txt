@@ -1,0 +1,17 @@
+# PlatformIO build proof — Tonk pet wasm-on-ESP32 (WAMR)
+# pio run  →  ESP32-S3 firmware that loads gifapp.wasm (Tonk celebrate) via WAMR
+# Toolchain note: needs the newlib-based toolchain (espressif32@6.9.0, ESP-IDF 5.1).
+#   The GCC15/picolibc toolchain in espressif32@7.x lacks struct stat / renameat that
+#   WAMR's esp-idf platform layer (espidf_file.c) needs → use @6.9.0.
+
+Successfully created esp32s3 image.
+Linking .pio/build/esp32s3/firmware.elf
+Retrieving maximum program size .pio/build/esp32s3/firmware.elf
+Checking size .pio/build/esp32s3/firmware.elf
+RAM:   [=         ]   5.4% (used 17848 bytes from 327680 bytes)
+Flash: [====      ]  38.8% (used 406764 bytes from 1048576 bytes)
+Building .pio/build/esp32s3/firmware.bin
+esptool.py v4.5.1
+Successfully created esp32s3 image.
+======================== [SUCCESS] Took 180.13 seconds ========================
+PIO_EXIT=0

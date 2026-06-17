@@ -1,0 +1,8 @@
+# Tonk pet wasm reactor — wasmtime verification (same selftest as on-chip)
+# gifapp.wasm embeds Tonk celebrate.gif (96x100, 4 frames) via the shared gifcore.cpp + AnimatedGIF
+
+$ wasmtime run --invoke gifapp_selftest gifapp.wasm   # packs (w<<16|h)
+selftest = 6291556   (want 6291556 = 0x600064 = 96x100)
+
+$ wasmtime run --invoke gifapp_run gifapp.wasm        # decode all frames
+frames   = 4   (Tonk celebrate = 4)

@@ -1,0 +1,16 @@
+# ESPHome build proof — Tonk pet wasm-on-ESP32 (WAMR)
+# esphome compile tonk-pet.yaml  →  ESP32-S3 firmware (wamr_pet component runs gifapp.wasm)
+# Pinned pioarduino 55.03.39 (ESP-IDF 5.5.4, newlib) — dodges picolibc + the dead 6.09.00 tag.
+
+RAM:   [=         ]   8.7% (used 28412 bytes from 327680 bytes)
+Flash: [=         ]   9.9% (used 387831 bytes from 3932160 bytes)
+Building .pioenvs/tonk-pet/firmware.bin
+Successfully created ESP32-S3 image.
+ -  0x10000  | firmware.bin
+Successfully created combined binary image.
+sign_firmware([".pioenvs/tonk-pet/firmware.bin"], [".pioenvs/tonk-pet/firmware.elf"])
+merge_factory_bin([".pioenvs/tonk-pet/firmware.bin"], [".pioenvs/tonk-pet/firmware.elf"])
+Successfully created /tmp/ws03-submission/submissions/tonk/esphome/.esphome/build/tonk-pet/.pioenvs/tonk-pet/firmware.factory.bin
+esp32_copy_ota_bin([".pioenvs/tonk-pet/firmware.bin"], [".pioenvs/tonk-pet/firmware.elf"])
+========================= [SUCCESS] Took 85.69 seconds =========================
+INFO Successfully compiled program.
