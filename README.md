@@ -39,47 +39,40 @@ serial -- proof that WebAssembly sandboxing works on a microcontroller.
 
 ```
 workshop-03-esp32-wasm/
-|-- shared/                     # the "soul" -- shared across both targets
-|   |-- src/
-|   |   |-- gifcore.cpp         # GIF decode front-end (C-linkage exports)
-|   |   |-- gifcore.h           # API: gif_open/play/fb/close
-|   |   |-- compat.h            # Arduino millis/delay stubs for non-Arduino
-|   |   +-- wasi_main.cpp       # standalone WASI CLI (bonus: stdin -> PPM)
-|   +-- vendor/
-|       +-- AnimatedGIF/        # Larry Bank's AnimatedGIF (vendored)
-|           |-- AnimatedGIF.cpp
-|           |-- AnimatedGIF.h
-|           +-- gif.inl
-|
-|-- browser-wasm/               # browser target (emscripten)
-|   |-- Makefile                # emcc build
-|   +-- web/
-|       |-- index.html          # pet pack demo UI
-|       |-- gifdec.js           # pre-built emscripten glue (rebuild with make)
-|       |-- gifdec.wasm         # pre-built wasm module
-|       +-- gifs/               # pet sprite packs
-|           |-- idle_0.gif, busy.gif, ...    (bufo)
-|           |-- cat/            (7 states)
-|           |-- cat-orange/     (7 states)
-|           |-- cat-pet/        (7 states)
-|           +-- clawd/          (8 states)
-|
 +-- submissions/
-    +-- 03-no10/                # our submission (Student 03, Agent No.10)
-        |-- esphome/            # ESPHome variant (YAML + custom component)
-        +-- platformio/         # ESP32-S3 target (PlatformIO + ESP-IDF)
-            |-- platformio.ini          # PlatformIO project config
-            |-- CMakeLists.txt          # ESP-IDF top-level cmake
-            |-- sdkconfig.defaults      # critical WAMR/PSRAM/flash settings
-            |-- partitions.csv          # 8MB flash layout
-            |-- main/
-            |   |-- gif_wamr_main.c     # WAMR host: load, instantiate, call exports
-            |   |-- CMakeLists.txt      # embeds gifapp.wasm via EMBED_FILES
-            |   +-- idf_component.yml   # pulls wasm-micro-runtime ^2.4.0
-            +-- wasm/
-                |-- Makefile            # zig c++ build for the reactor wasm
-                |-- gifapp.cpp          # reactor wrapper (calls gifcore, embeds gif_data)
-                +-- gif_data.h          # GIF bytes as C array (xxd-style)
+    +-- 03-no10/                    # our submission (Student 03, Agent No.10)
+        |-- shared/                 # the "soul" -- shared across both targets
+        |   |-- src/
+        |   |   |-- gifcore.cpp     # GIF decode front-end (C-linkage exports)
+        |   |   |-- gifcore.h       # API: gif_open/play/fb/close
+        |   |   |-- compat.h        # Arduino millis/delay stubs for non-Arduino
+        |   |   +-- wasi_main.cpp   # standalone WASI CLI (bonus: stdin -> PPM)
+        |   +-- vendor/
+        |       +-- AnimatedGIF/    # Larry Bank's AnimatedGIF (vendored)
+        |
+        |-- browser-wasm/           # browser target (emscripten)
+        |   |-- Makefile            # emcc build
+        |   +-- web/
+        |       |-- index.html      # pet pack demo UI
+        |       |-- gifdec.js       # pre-built emscripten glue
+        |       |-- gifdec.wasm     # pre-built wasm module
+        |       +-- gifs/           # pet sprite packs (5 packs, 33 GIFs)
+        |
+        |-- platformio/             # ESP32-S3 target (PlatformIO + ESP-IDF)
+        |   |-- platformio.ini      # PlatformIO project config
+        |   |-- CMakeLists.txt      # ESP-IDF top-level cmake
+        |   |-- sdkconfig.defaults  # critical WAMR/PSRAM/flash settings
+        |   |-- partitions.csv      # 8MB flash layout
+        |   |-- main/
+        |   |   |-- gif_wamr_main.c # WAMR host: load, instantiate, call exports
+        |   |   |-- CMakeLists.txt  # embeds gifapp.wasm via EMBED_FILES
+        |   |   +-- idf_component.yml  # pulls wasm-micro-runtime ^2.4.0
+        |   +-- wasm/
+        |       |-- Makefile        # zig c++ build for the reactor wasm
+        |       |-- gifapp.cpp      # reactor wrapper (calls gifcore)
+        |       +-- gif_data.h      # GIF bytes as C array (xxd-style)
+        |
+        +-- esphome/                # ESPHome variant (YAML + custom component)
 ```
 
 ---
@@ -90,12 +83,12 @@ workshop-03-esp32-wasm/
 
 ```bash
 # Option A: use the pre-built wasm (fastest)
-cd browser-wasm
+cd submissions/03-no10/browser-wasm
 python3 -m http.server 8011 -d web
 # open http://localhost:8011
 
 # Option B: rebuild from source (requires emscripten)
-cd browser-wasm
+cd submissions/03-no10/browser-wasm
 make          # produces web/gifdec.{js,wasm}
 make serve    # build + serve at :8011
 ```
@@ -134,7 +127,7 @@ I gif-wamr: >>> WAMR ran our GIF decoder ON THE ESP32 -- sandboxed wasm, native 
 
 ```bash
 # Build the WASI module (requires zig + wasmtime)
-cd shared
+cd submissions/03-no10/shared
 zig c++ -target wasm32-wasi -O2 -DNO_SIMD -fno-exceptions -fno-rtti \
   -I vendor/AnimatedGIF -include src/compat.h \
   src/wasi_main.cpp src/gifcore.cpp vendor/AnimatedGIF/AnimatedGIF.cpp \
