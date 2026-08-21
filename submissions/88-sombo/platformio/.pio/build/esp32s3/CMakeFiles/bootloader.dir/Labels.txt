@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/CMakeFiles/bootloader
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/CMakeFiles/bootloader.rule
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/CMakeFiles/bootloader-complete.rule
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule

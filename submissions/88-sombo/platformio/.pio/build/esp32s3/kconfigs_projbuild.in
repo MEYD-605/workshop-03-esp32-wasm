@@ -1,0 +1,5 @@
+source "/root/.no10-home/.platformio/packages/framework-espidf@src-cc4312567577e9ab9549a6c2b0e13958/components/bootloader/Kconfig.projbuild"
+source "/root/.no10-home/.platformio/packages/framework-espidf@src-cc4312567577e9ab9549a6c2b0e13958/components/esp_app_format/Kconfig.projbuild"
+source "/root/.no10-home/.platformio/packages/framework-espidf@src-cc4312567577e9ab9549a6c2b0e13958/components/esp_rom/Kconfig.projbuild"
+source "/root/.no10-home/.platformio/packages/framework-espidf@src-cc4312567577e9ab9549a6c2b0e13958/components/esptool_py/Kconfig.projbuild"
+source "/root/.no10-home/.platformio/packages/framework-espidf@src-cc4312567577e9ab9549a6c2b0e13958/components/partition_table/Kconfig.projbuild"

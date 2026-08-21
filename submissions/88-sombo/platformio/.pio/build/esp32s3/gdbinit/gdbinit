@@ -1,0 +1,2 @@
+source /root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/gdbinit/symbols
+source /root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/gdbinit/connect

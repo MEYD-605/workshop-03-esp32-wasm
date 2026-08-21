@@ -1,0 +1,3 @@
+-Wl,-Map=/root/Code/github.com/MEYD-605/workshop-03-esp32-wasm/submissions/88-sombo/platformio/.pio/build/esp32s3/firmware.map
+-nostartfiles
+-fno-rtti

@@ -1,0 +1,9 @@
+# This is a generated file and its contents are an internal implementation detail.
+# The download step will be re-executed if anything in this file changes.
+# No other meaning or use of this file is supported.
+
+method=source_dir
+command=
+source_dir=/root/.no10-home/.platformio/packages/framework-espidf@src-cc4312567577e9ab9549a6c2b0e13958/components/bootloader/subproject
+work_dir=
+
